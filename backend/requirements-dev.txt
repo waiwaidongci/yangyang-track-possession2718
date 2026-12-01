@@ -1,0 +1,5 @@
+# Local/CI only. Not installed into the runtime image (Dockerfile uses requirements.txt).
+# Installs alongside requirements.txt.
+pytest>=8
+httpx>=0.27
+fakeredis[lua]>=2.20

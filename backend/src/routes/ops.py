@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, Query
 
 from src.cache import client
 from src.database import pool
-from src.domain import contract, decision
+from src.domain import contract, decision, occupancy
 from src.enums import Role
 from src.models import audit
 from src.principal import require
@@ -30,6 +30,12 @@ def workflow():
         "observation": contract.Observation.model_json_schema(),
         "parameters": contract.Parameters.model_json_schema(),
         "handoff_rule": decision.RULE,
+        "reservation": {
+            "resource": f"/api/{contract.RESOURCE}/reservations",
+            "booking_increment_minutes": occupancy.BOOKING_INCREMENT_MINUTES,
+            "work_limit_minutes": occupancy.WORK_LIMIT_MINUTES,
+            "tie_rule": "reserve only when the worked-lower, fitted, and capped completions share a tier",
+        },
     }
 
 
